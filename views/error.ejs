@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Error | Open House</title>
+  <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+  <nav>
+    <a class="brand" href="/">Open House</a>
+
+    <div class="nav-links">
+      <% if (user) { %>
+        <a href="/dashboard">Dashboard</a>
+
+        <form action="/auth/sign-out?_method=DELETE" method="POST">
+          <button type="submit">Sign Out</button>
+        </form>
+      <% } else { %>
+        <a href="/auth/sign-up">Sign Up</a>
+        <a href="/auth/sign-in">Sign In</a>
+      <% } %>
+    </div>
+  </nav>
+
+  <main>
+    <h1>Something went wrong</h1>
+    <p class="alert"><%= message %></p>
+    <a class="button" href="/">Return home</a>
+  </main>
+</body>
+</html>

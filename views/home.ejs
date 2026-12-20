@@ -1,22 +1,37 @@
 ﻿<!DOCTYPE html>
-    <html lang="en">
-    <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Home Page</title>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Open House</title>
+  <link rel="stylesheet" href="/style.css">
 </head>
 <body>
+  <nav>
+    <a class="brand" href="/">Open House</a>
+
+    <div class="nav-links">
+      <% if (user) { %>
+        <a href="/dashboard">Dashboard</a>
+
+        <form action="/auth/sign-out?_method=DELETE" method="POST">
+          <button type="submit">Sign Out</button>
+        </form>
+      <% } else { %>
+        <a href="/auth/sign-up">Sign Up</a>
+        <a href="/auth/sign-in">Sign In</a>
+      <% } %>
+    </div>
+  </nav>
+
+  <main>
     <% if (user) { %>
-    <h1>Welcome to the app, <%= user.username %>!</h1>
-    <p><a href="/dashboard">View dashboard</a></p>
-    <form action="/auth/sign-out?_method=DELETE" method="POST">
-    <button type="submit">Sign out</button>
-    </form>
+      <h1>Welcome, <%= user.username %>!</h1>
     <% } else { %>
-    <h1>Welcome to the app, guest.</h1>
-    <p>
-    <a href="/auth/sign-up">Sign up</a> or <a href="/auth/sign-in">sign in</a>.
-    </p>
+      <h1>Welcome to Open House!</h1>
     <% } %>
+
+    <p>Find your next home.</p>
+  </main>
 </body>
 </html>
