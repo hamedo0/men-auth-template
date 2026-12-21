@@ -51,11 +51,14 @@ app.post('/auth/sign-in', authCtrl.signIn)
 app.delete('/auth/sign-out', authCtrl.signOut)
 app.get('/dashboard', isSignedIn, authCtrl.showDashboard)
 
-// Listings routes
+// Listings routes (You Do 5: Edit, Update, Delete)
 app.get('/listings', listingsCtrl.index)
 app.get('/listings/new', listingsCtrl.showNewForm)
-
 app.post('/listings', listingsCtrl.create)
+app.get('/listings/:listingId', listingsCtrl.show)
+app.get('/listings/:listingId/edit', listingsCtrl.edit)
+app.put('/listings/:listingId', listingsCtrl.update)
+app.delete('/listings/:listingId', listingsCtrl.deleteListing)
 
 // 404 Splat Route (always keep at the bottom)
 app.get('/*splat', (req, res) => {

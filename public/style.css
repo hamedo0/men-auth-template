@@ -134,3 +134,53 @@ nav button {
     flex-wrap: wrap;
     gap: 1rem;
 }
+/* Listings grid & cards */
+
+.listings {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 1rem;
+}
+
+.listing-card {
+    width: 300px;
+    max-width: 100%;
+    padding: 1rem;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 0.5rem;
+}
+
+.listing-card img {
+    width: 100%;
+    height: 180px;
+    object-fit: cover;
+    border-radius: 0.5rem;
+}
+
+.price {
+    color: var(--primary);
+    font-size: 1.25rem;
+    font-weight: bold;
+}
+
+/* Show page image */
+
+.property-image {
+    width: 100%;
+    max-width: 650px;
+    border-radius: 0.5rem;
+}
+
+/* Actions */
+
+.actions {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 1rem;
+}
+
+.delete-button {
+    background: var(--danger);
+}
