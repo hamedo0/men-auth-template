@@ -1,22 +1,26 @@
 ﻿// --------------- IMPORTS ------------------- //
 const dotenv = require('dotenv')
 dotenv.config()
+
 const express = require('express')
 const mongoose = require('mongoose')
 const methodOverride = require('method-override')
 const morgan = require('morgan')
 const session = require('express-session')
 const { MongoStore } = require('connect-mongo')
+
 const authCtrl = require('./controllers/auth.js')
+const listingsCtrl = require('./controllers/listings.js')
 const isSignedIn = require('./middleware/is-signed-in.js')
 const passUserToView = require('./middleware/pass-user-to-view.js')
+
 const app = express()
-const listingsCtrl = require('./controllers/listings')
 
 // ---------- MONGODB CONNECTION ------------- //
 mongoose.connect(process.env.MONGODB_URI)
+
 mongoose.connection.on('connected', () => {
- console.log(`Connected to MongoDB ${mongoose.connection.name}`)
+  console.log(`Connected to MongoDB ${mongoose.connection.name}`)
 })
 
 // -------------- MIDDLEWARE ----------------- //
@@ -24,15 +28,16 @@ app.use(express.urlencoded({ extended: false }))
 app.use(methodOverride('_method'))
 app.use(express.static('public'))
 app.use(morgan('dev'))
+
 app.use(
- session({
-   secret: process.env.SESSION_SECRET,
-   resave: false,
-   saveUninitialized: true,
-   store: MongoStore.create({
-     mongoUrl: process.env.MONGODB_URI,
-   }),
- })
+  session({
+    secret: process.env.SESSION_SECRET,
+    resave: false,
+    saveUninitialized: true,
+    store: MongoStore.create({
+      mongoUrl: process.env.MONGODB_URI,
+    }),
+  })
 )
 
 app.use(passUserToView)
@@ -46,12 +51,20 @@ app.post('/auth/sign-in', authCtrl.signIn)
 app.delete('/auth/sign-out', authCtrl.signOut)
 app.get('/dashboard', isSignedIn, authCtrl.showDashboard)
 
+// Listings routes
+app.get('/listings', listingsCtrl.index)
+app.get('/listings/new', listingsCtrl.showNewForm)
+
+app.post('/listings', listingsCtrl.create)
+
+// 404 Splat Route (always keep at the bottom)
 app.get('/*splat', (req, res) => {
-    res.render('error.ejs', { message: '404 Page Not Found' })
+  res.render('error.ejs', { message: '404 Page Not Found' })
 })
 
 // ------------ SERVER LISTENING ------------- //
 const port = process.env.PORT ? process.env.PORT : '3000'
+
 app.listen(port, () => {
- console.log(`The express app is ready on port ${port}!`)
+  console.log(`The express app is ready on port ${port}!`)
 })

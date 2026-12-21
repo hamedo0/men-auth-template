@@ -1,24 +1,22 @@
-﻿<!DOCTYPE html>
-    <html lang="en">
-    <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Sign Up</title>
-</head>
+﻿<%- include('../partials/head') %>
 <body>
+  <%- include('../partials/nav') %>
+
+  <main>
     <h1>Create a new account!</h1>
+
     <form action="/auth/sign-up" method="POST">
+      <label for="username">Username:</label>
+      <input type="text" id="username" name="username" required>
 
-    <label for="username">Username:</label>
-    <input type="text" id="username" name="username" required><br><br>
+      <label for="password">Password:</label>
+      <input type="password" id="password" name="password" required>
 
-    <label for="password">Password:</label>
-    <input type="password" id="password" name="password" required><br><br>
+      <label for="confirm-password">Confirm Password:</label>
+      <input type="password" id="confirm-password" name="confirmPassword" required>
 
-    <label for="confirm-password">Confirm Password:</label>
-    <input type="password" id="confirm-password" name="confirmPassword" required><br><br>
-
-    <button type="submit">Sign up</button>
+      <button type="submit">Sign up</button>
     </form>
+  </main>
 </body>
 </html>

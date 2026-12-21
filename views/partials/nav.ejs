@@ -1,16 +1,19 @@
-<nav>
-    <a class="brand" href="/">Open House</a>
+﻿<nav>
+  <a class="brand" href="/">Open House</a>
 
-    <div class="nav-links">
-        <% if (user) { %>
-            <a href="/dashboard">Dashboard</a>
+  <div class="nav-links">
+    <a href="/listings">Listings</a>
+    <a href="/listings/new">Add Listing</a>
 
-            <form action="/auth/signout?_method=DELETE" method="POST">
-                <button type="submit">Sign Out</button>
-            </form>
-        <% } else { %>
-            <a href="/auth/signup">Sign Up</a>
-            <a href="/auth/signin">Sign In</a>
-        <% } %>
-    </div>
+    <% if (user) { %>
+      <a href="/dashboard">Dashboard</a>
+
+      <form action="/auth/sign-out?_method=DELETE" method="POST">
+        <button type="submit">Sign Out</button>
+      </form>
+    <% } else { %>
+      <a href="/auth/sign-up">Sign Up</a>
+      <a href="/auth/sign-in">Sign In</a>
+    <% } %>
+  </div>
 </nav>

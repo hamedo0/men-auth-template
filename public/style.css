@@ -1,4 +1,4 @@
-@import url('https://fonts.googleapis.com/css2?family=DM+Sans&family=Manrope:wght@700&display=swap');
+﻿@import url('https://fonts.googleapis.com/css2?family=DM+Sans&family=Manrope:wght@700&display=swap');
 
 /* Color palette */
 
@@ -14,10 +14,6 @@ html {
 }
 
 /* General styles */
-
-* {
-    box-sizing: border-box;
-}
 
 body {
     margin: 0;
@@ -120,9 +116,21 @@ nav button {
     background: var(--surface);
     color: var(--primary);
 }
+
+/* Alert */
+
 .alert {
+    padding: 0.9rem 1rem;
+    margin: 1rem 0 1.5rem;
+    background: var(--surface);
     color: var(--danger);
     border: 1px solid var(--danger);
-    padding: 1rem;
+    border-left: 4px solid var(--danger);
     border-radius: 0.5rem;
+    font-weight: 500;
+}
+.listings {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 1rem;
 }

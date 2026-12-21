@@ -1,0 +1,29 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Document</title>
+</head>
+<%- include('../partials/head') %>
+<body>
+    <%- include('../partials/nav') %>
+    <main>
+        <h1>Property Listings</h1>
+        <% if (listings.length === 0) { %>
+            <p>No listings yet.</p>
+        <% } %>
+
+        <div class="listings">
+            <% listings.forEach((listing) => { %>
+                <article class="listing-card">
+                    <img src="<%= listing.image %>" alt="Property at <%= listing.streetAddress %>">
+                    <h2><%= listing.streetAddress %></h2>
+                    <p><%= listing.city %> · <%= listing.size %> m²</p>
+                    <p class="price">BHD <%= listing.price %></p>
+                </article>
+            <% }) %>
+        </div>
+    </main>
+</body>
+</html>
