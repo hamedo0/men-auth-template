@@ -24,6 +24,17 @@ const listingSchema = new mongoose.Schema(
       type: String,
       default: '/images/property-placeholder.svg',
     },
+    owner: {
+      type: mongoose.Schema.Types.ObjectId,
+      ref: 'User',
+      required: true,
+    },
+    favoritedByUsers: [
+      {
+        type: mongoose.Schema.Types.ObjectId,
+        ref: 'User',
+      },
+    ],
   },
   { timestamps: true }
 )

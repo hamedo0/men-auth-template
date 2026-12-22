@@ -15,6 +15,10 @@ html {
 
 /* General styles */
 
+* {
+    box-sizing: border-box;
+}
+
 body {
     margin: 0;
     background: var(--background);
@@ -129,11 +133,7 @@ nav button {
     border-radius: 0.5rem;
     font-weight: 500;
 }
-.listings {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 1rem;
-}
+
 /* Listings grid & cards */
 
 .listings {
@@ -164,7 +164,7 @@ nav button {
     font-weight: bold;
 }
 
-/* Show page image */
+/* Show page & actions */
 
 .property-image {
     width: 100%;
@@ -172,13 +172,12 @@ nav button {
     border-radius: 0.5rem;
 }
 
-/* Actions */
-
 .actions {
     display: flex;
     align-items: center;
     flex-wrap: wrap;
     gap: 1rem;
+    margin: 1rem 0;
 }
 
 .delete-button {

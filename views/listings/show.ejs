@@ -7,13 +7,32 @@
     <img class="property-image" src="<%= listing.image %>" alt="Property at <%= listing.streetAddress %>">
     <p><%= listing.city %> · <%= listing.size %> m²</p>
     <p class="price">BHD <%= listing.price %></p>
+    <p>Listed by <%= listing.owner.username %></p>
 
-    <div class="actions">
-      <a class="button" href="/listings/<%= listing._id %>/edit">Edit Listing</a>
-      <form action="/listings/<%= listing._id %>?_method=DELETE" method="POST">
-        <button class="delete-button" type="submit">Delete Listing</button>
-      </form>
-    </div>
+    <% if (user && listing.owner._id.equals(user._id)) { %>
+      <div class="actions">
+        <a class="button" href="/listings/<%= listing._id %>/edit">Edit Listing</a>
+        <form action="/listings/<%= listing._id %>?_method=DELETE" method="POST">
+          <button class="delete-button" type="submit">Delete Listing</button>
+        </form>
+      </div>
+    <% } %>
+
+    <p><%= listing.favoritedByUsers.length %> favorites</p>
+
+    <% if (user) { %>
+      <% if (userHasFavorited) { %>
+        <form action="/listings/<%= listing._id %>/favorites?_method=DELETE" method="POST">
+          <button type="submit">Remove from Favorites</button>
+        </form>
+      <% } else { %>
+        <form action="/listings/<%= listing._id %>/favorites" method="POST">
+          <button type="submit">Add to Favorites</button>
+        </form>
+      <% } %>
+    <% } else { %>
+      <p><a href="/auth/sign-in">Sign in</a> to favorite this listing.</p>
+    <% } %>
   </main>
 </body>
 </html>
