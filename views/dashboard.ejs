@@ -7,5 +7,15 @@
     <p>Only signed-in users can see this page.</p>
     <a class="button" href="/">Return home</a>
   </main>
+  <h2>Favorite Listings</h2>
+<% if (favoriteListings.length === 0) { %>
+    <p>No favorites yet.</p>
+<% } %>
+<ul>
+    <% favoriteListings.forEach((listing) => { %>
+        <li><a href="/listings/<%= listing._id %>"><%= listing.streetAddress %>, <%= listing.city %></a></li>
+    <% }) %>
+</ul>
+
 </body>
 </html>

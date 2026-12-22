@@ -68,9 +68,13 @@ const signOut = (req, res) => {
   })
 }
 
-const showDashboard = (req, res) => {
-  res.render('dashboard.ejs')
+const showDashboard = async (req, res) => {
+    const favoriteListings = await Listing.find({ favoritedByUsers: req.session.user._id })
+    res.render('dashboard.ejs', { favoriteListings: favoriteListings })
 }
+
+const Listing = require('../models/listing')
+
 
 module.exports = {
   home,
