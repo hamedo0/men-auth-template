@@ -15,7 +15,7 @@
           <img src="<%= listing.image %>" alt="Property at <%= listing.streetAddress %>">
           <h2><%= listing.streetAddress %></h2>
           <p><%= listing.city %> · <%= listing.size %> m²</p>
-          <p class="price">BHD <%= listing.price %></p>
+          <p class="price"><%= new Intl.NumberFormat('en-BH', { style: 'currency', currency: 'BHD' }).format(listing.price) %></p>
           <a class="button" href="/listings/<%= listing._id %>">View Listing</a>
         </article>
       <% }) %>

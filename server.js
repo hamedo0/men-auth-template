@@ -51,7 +51,7 @@ app.post('/auth/sign-in', authCtrl.signIn)
 app.delete('/auth/sign-out', authCtrl.signOut)
 app.get('/dashboard', isSignedIn, authCtrl.showDashboard)
 
-// Listings routes (CRUD + Ownership + Favorites)
+// Listings routes (CRUD + Ownership + Favorites + Questions)
 app.get('/listings', listingsCtrl.index)
 app.get('/listings/new', isSignedIn, listingsCtrl.showNewForm)
 app.post('/listings', isSignedIn, listingsCtrl.create)
@@ -61,6 +61,7 @@ app.put('/listings/:listingId', isSignedIn, listingsCtrl.update)
 app.delete('/listings/:listingId', isSignedIn, listingsCtrl.deleteListing)
 app.post('/listings/:listingId/favorites', isSignedIn, listingsCtrl.favorite)
 app.delete('/listings/:listingId/favorites', isSignedIn, listingsCtrl.unfavorite)
+app.post('/listings/:listingId/questions', isSignedIn, listingsCtrl.createQuestion)
 
 // 404 Splat Route (always keep at the bottom)
 app.get('/*splat', (req, res) => {

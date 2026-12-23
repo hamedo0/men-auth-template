@@ -19,7 +19,10 @@ const create = async (req, res) => {
 }
 
 const show = async (req, res) => {
-  const foundListing = await Listing.findById(req.params.listingId).populate('owner', 'username')
+  const foundListing = await Listing.findById(req.params.listingId)
+    .populate('owner', 'username')
+    .populate('questions.author', 'username')
+
   if (!foundListing) {
     return res.render('error.ejs', { message: 'Listing not found.' })
   }
@@ -93,6 +96,26 @@ const unfavorite = async (req, res) => {
   res.redirect(`/listings/${req.params.listingId}`)
 }
 
+const createQuestion = async (req, res) => {
+  const foundListing = await Listing.findById(req.params.listingId)
+  if (!foundListing) {
+    return res.render('error.ejs', { message: 'Listing not found.' })
+  }
+
+  const text = req.body.text ? req.body.text.trim() : ''
+  if (!text) {
+    return res.redirect(`/listings/${req.params.listingId}`)
+  }
+
+  foundListing.questions.push({
+    text,
+    author: req.session.user._id,
+  })
+
+  await foundListing.save()
+  res.redirect(`/listings/${req.params.listingId}`)
+}
+
 module.exports = {
   index,
   showNewForm,
@@ -103,4 +126,5 @@ module.exports = {
   deleteListing,
   favorite,
   unfavorite,
+  createQuestion,
 }

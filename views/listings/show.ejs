@@ -6,7 +6,7 @@
     <h1><%= listing.streetAddress %></h1>
     <img class="property-image" src="<%= listing.image %>" alt="Property at <%= listing.streetAddress %>">
     <p><%= listing.city %> · <%= listing.size %> m²</p>
-    <p class="price">BHD <%= listing.price %></p>
+    <p class="price"><%= new Intl.NumberFormat('en-BH', { style: 'currency', currency: 'BHD' }).format(listing.price) %></p>
     <p>Listed by <%= listing.owner.username %></p>
 
     <% if (user && listing.owner._id.equals(user._id)) { %>
@@ -33,6 +33,33 @@
     <% } else { %>
       <p><a href="/auth/sign-in">Sign in</a> to favorite this listing.</p>
     <% } %>
+
+    <section class="questions-section">
+      <h2>Questions (<%= listing.questions.length %>)</h2>
+
+      <% if (listing.questions.length === 0) { %>
+        <p>No questions yet.</p>
+      <% } else { %>
+        <ul class="questions-list">
+          <% listing.questions.forEach((q) => { %>
+            <li class="question-item">
+              <p><%= q.text %></p>
+              <small>Asked by <%= q.author ? q.author.username : 'User' %></small>
+            </li>
+          <% }) %>
+        </ul>
+      <% } %>
+
+      <% if (user) { %>
+        <form action="/listings/<%= listing._id %>/questions" method="POST">
+          <label for="question-text">Ask a question</label>
+          <textarea id="question-text" name="text" rows="3" required></textarea>
+          <button type="submit">Post Question</button>
+        </form>
+      <% } else { %>
+        <p><a href="/auth/sign-in">Sign in</a> to ask a question.</p>
+      <% } %>
+    </section>
   </main>
 </body>
 </html>
